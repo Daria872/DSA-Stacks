@@ -189,3 +189,105 @@ Problem in the above implementation
 The problem with the approach is that we divide the array into two fixed halves, with one half reserved for stack1 and the other half for stack2. This can lead to inefficient space usage because if stack1 fills up, it cannot use the space available in the second half of the array for stack2, even if that space is not fully utilized.
 
 To fix this, we should allow both stacks to grow dynamically towards each other. Instead of reserving a fixed half for each stack, stack1 will start from the left side of the array, and stack2 will start from the right side. They will grow towards each other. This way, if one stack fills up, the other stack can still use the remaining space. Overflow will only occur when both stacks meet in the middle.
+
+App2: The idea is to start two stacks from two extreme corners of arr[]. 
+Follow the steps below to solve the problem:
+
+Stack1 starts from the leftmost corner of the array, the first element in stack1 is pushed at index 0 of the array. 
+Stack2 starts from the rightmost corner of the array, the first element in stack2 is pushed at index (n-1) of the array. 
+Both stacks grow (or shrink) in opposite directions. 
+To check for overflow, we ensure that there is at least one free space between the two stacks, i.e., top1 < top2 - 1. If this condition fails, the stacks have collided and overflow occurs.
+To check for underflow:
+Stack1 is empty when top1 == -1
+Stack2 is empty when top2 == size
+
+#include <iostream>
+using namespace std;
+
+class twoStacks
+{
+    int *arr;
+    int size;      
+    int top1, top2;
+
+  public:
+    twoStacks(int n)
+    {
+        size = n;
+        arr = new int[n];
+
+        // Stack1 starts from left (-1 means empty)
+        top1 = -1;     
+        
+        // Stack2 starts from right (size means empty)
+        top2 = size;    
+    }
+
+    // Function to push element into Stack1
+    void push1(int x)
+    {
+        // Check if there is space between two stacks
+        if (top1 < top2 - 1)
+        {
+            // move top1 forward
+            top1++;            
+            arr[top1] = x;
+        }
+    }
+
+    // Function to push element into Stack2
+    void push2(int x)
+    {
+        // Check if there is space between two stacks
+        if (top1 < top2 - 1)
+        {
+            // move top2 backward
+            top2--;            
+            arr[top2] = x;
+        }
+    }
+
+    // Function to pop element from Stack1
+    int pop1()
+    {
+        // Check if Stack1 is empty
+        if (top1 >= 0)
+        {
+            int x = arr[top1];
+            top1--;           
+            return x;
+        }
+        else
+            return -1;
+    }
+
+    // Function to pop element from Stack2
+    int pop2()
+    {
+        // Check if Stack2 is empty
+        if (top2 < size)
+        {
+            int x = arr[top2];
+            top2++;           
+            return x;
+        }
+        else
+            return -1;
+    }
+};
+
+int main()
+{
+    twoStacks ts(5);
+
+    ts.push1(2);
+    ts.push1(3);
+    ts.push2(4);
+    cout << ts.pop1() << " ";
+    cout << ts.pop2() << " ";
+    cout << ts.pop2() << " ";
+
+    return 0;
+}
+
+
