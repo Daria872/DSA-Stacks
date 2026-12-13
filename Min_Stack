@@ -1,0 +1,129 @@
+***Get Min from Stack***
+
+Implement a class SpecialStack that supports following operations:
+
+push(x) – Insert an integer x into the stack.
+pop() – Remove the top element from the stack.
+peek() – Return the top element from the stack. If the stack is empty, return -1.
+getMin() – Retrieve the minimum element from the stack in O(1) time. If the stack is empty, return -1.
+isEmpty() –  Return true if stack is empty, else false
+There will be a sequence of queries queries[][]. The queries are represented in numeric form:
+
+1 x : Call push(x)
+2:  Call pop()
+3: Call peek()
+4: Call getMin()
+5: Call isEmpty()
+The driver code will process the queries, call the corresponding functions, and print the outputs of peek(), getMin(), isEmpty() operations.
+You only need to implement the above five functions.
+
+App1: Using a stack that stores a pair of elements, <ele,min ele encountered so far>
+
+class SpecialStack {
+  public:
+    stack<pair<int,int>>st;
+    SpecialStack() {
+        // Define Stack
+    }
+
+    void push(int x) {
+        // Add an element to the top of Stack
+        //When the stack is empty, the current element is the minimum elements
+        if(st.empty()){
+            st.push({x,x});
+        }
+        else{
+            //if elements are already in stack, find the minVal
+            int minval=min(x,st.top().second);
+            st.push({x,minval});
+        }
+    }
+
+    void pop() {
+        // Remove the top element from the Stack
+        if(!st.empty()) st.pop();
+    }
+
+    int peek() {
+        // Returns top element of the Stack
+        if(!st.empty()) return st.top().first;
+        else return -1;
+    }
+
+    bool isEmpty() {
+        // Check if stack is empty
+        return st.empty();
+    }
+
+    int getMin() {
+        // Finds minimum element of Stack
+        if(st.empty()) return -1;
+        else
+        return st.top().second;
+    }
+};
+
+App2:
+
+class SpecialStack {
+  public:
+    stack<long long>st;
+    long long minVal;
+    SpecialStack() {
+        // Define Stack
+    }
+
+    void push(int x) {
+        //If the stack is empty then store the current val as minimum and push it into the stack
+        if(st.empty()){
+            st.push(x);
+            minVal=x;
+        }
+        //If stack is not empty,
+        else{
+            //If the current value is less than the minVal
+            //Push a value into the stack
+            if(x<minVal){
+                st.push(2*x-minVal);
+                //Store the current val as the latest minimum
+                minVal=x;
+            }
+            else{
+                st.push(x);
+            }
+        }
+    }
+
+    void pop() {
+        if(st.empty()) return;
+        //If the stack's top is less than minVal, then it has been modified
+        //Update the minVal by reverting
+        if(st.top()<minVal){
+            minVal=2*minVal-st.top();
+        }
+        st.pop();
+    }
+
+    int peek() {
+        if(st.empty()) return -1;
+        // Returns top element of the Stack
+        //The element has been modified, it's actual value is stored in minVal
+        if(st.top()<minVal){
+            return minVal;
+        }
+        else{
+            return st.top();
+        }
+    }
+
+    bool isEmpty() {
+        // Check if stack is empty
+        return st.empty();
+    }
+
+    int getMin() {
+        if(st.empty()) return -1;
+        // Finds minimum element of Stack
+        return minVal;
+    }
+};
