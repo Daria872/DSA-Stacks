@@ -83,3 +83,57 @@ class Solution {
         return st;
     }
 };
+
+***Sort a stack***
+
+Given a stack of integers st[], sort the stack in ascending order such that the largest element is at the top and the smallest element is at the bottom.
+
+Examples: 
+
+Input: st[] = [41, 3, 32, 2, 11]
+Output: [41, 32, 11, 3, 2]
+Explanation: After sorting, the smallest element (2) is at the bottom and the largest element (41) is at the top.
+
+App1: Using a stack
+
+Given, array is such that the top element is at the first. Output should be from top(largest) to bottom(small)
+
+class Solution {
+  public:
+    void sortStack(stack<int> &st) {
+        // code here
+        vector<int>arr;
+        while(!st.empty()){
+            arr.push_back(st.top());
+            st.pop();
+        }
+        sort(arr.begin(),arr.end());
+        for(int i=0;i<arr.size();i++){
+            st.push(arr[i]);
+        }
+    }
+};
+
+App2: Using auxillary stack: Maintain the minimum element at the top in teh auxillary stack
+
+class Solution {
+  public:
+    void sortStack(stack<int> &st) {
+        // code here
+        stack<int>auxSt;
+        while(!st.empty()){
+            int x=st.top();
+            st.pop();
+            while(!auxSt.empty() && auxSt.top()<x){
+                //the current element in temp is greater but we want minimum (x)
+                st.push(auxSt.top());
+                auxSt.pop();
+            }
+            auxSt.push(x);//min element gets pushed every time
+        }
+        while(!auxSt.empty()){
+            st.push(auxSt.top());
+            auxSt.pop();
+        }
+    }
+};
