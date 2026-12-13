@@ -1,0 +1,191 @@
+***Pattern 1: Implement 1 stack using 1 array***
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class StackImplementation{
+    private:
+        int top=-1;
+        vector<int>arr=vector<int>(10);
+    public:
+        void push(int x){
+            //Since 9 represents the last index, pushing further will cause overflow
+            if(top>=9) {
+                cout<<"Stack overflow"<<endl;
+                return;
+            }
+            //Push the element
+            top=top+1;
+            arr[top]=x;
+            cout<<"Element "<<x<<" has been inserted into the stack!"<<endl;
+        }
+        void pop(){
+            if(top==-1) {
+                cout<<"Stack underflow"<<endl;
+                return;
+            }
+            top=top-1;
+        }
+        void peek(){
+            if(top==-1){
+                cout<<"Top element doesn't exist"<<endl;
+                return;
+            }
+            cout<<"Top element is:"<<arr[top];
+        }
+        void size(){
+            if(top==-1){
+                cout<<"Stack is empty"<<endl;
+                return;
+            }
+            cout<<"The size of the stack is:"<<top+1<<endl;
+        }
+};
+int main() {
+    StackImplementation st;  // Object creation
+
+    st.push(10);
+    st.push(20);
+    st.push(30);
+
+    st.peek();
+    st.size();
+
+    st.pop();
+
+    st.peek();
+    st.size();
+
+    return 0;
+}
+
+***Pattern 2: Implement 2 stacks using 1 array***
+
+Create a data structure twoStacks that represent two stacks. Implementation of twoStacks should use only one array, i.e., both stacks should use the same array for storing elements. 
+
+Following functions must be supported by twoStacks.
+
+push1(int x) --> pushes x to first stack 
+push2(int x) --> pushes x to second stack
+pop1() --> pops an element from first stack and return the popped element 
+pop2() --> pops an element from second stack and return the popped element
+
+App1: Divide the array into 2 halves by getting n as input from the user
+
+The idea to implement two stacks is to divide the array into two halves and assign two halves to two stacks, i.e., use arr[0] to arr[n/2] for stack1, and arr[(n/2) + 1] to arr[n-1] for stack2 where arr[] is the array to be used to implement two stacks and size of array be n. 
+Follow the steps below to solve the problem:
+
+To implement push1(x):
+
+Check whether top1 has reached mid - 1
+If yes → Stack1 is full (Overflow)
+Else → increment top1 and insert the element at arr[top1]
+To implement push2(x):
+
+Check whether top2 has reached size - 1
+If yes → Stack2 is full (Overflow)
+Else → increment top2 and insert the element at arr[top2]
+To implement pop1():
+
+Check whether top1 is equal to -1
+If yes → Stack1 is empty (Underflow)
+Else → return arr[top1] and decrement top1
+To implement pop2():
+
+Check whether top2 is equal to mid - 1
+If yes → Stack2 is empty (Underflow)
+Else → return arr[top2] and decrement top2
+
+#include <iostream>
+#include <stdlib.h>
+
+using namespace std;
+
+class twoStacks
+{
+    int *arr;
+    int size;
+    int mid;
+    int top1, top2;
+
+  public:
+    twoStacks(int n)
+    {
+        size = n;
+        arr = new int[n];
+        mid = n / 2;
+
+        // top1 starts from 0
+        top1 = -1;
+
+        // top2 starts from mid
+        top2 = mid - 1;
+    }
+
+    void push1(int x)
+    {
+        if (top1 == mid - 1)
+        {
+            // top1 reaches middle of the array
+            // so stack1 is full
+            return;
+        }
+        top1++;
+        arr[top1] = x;
+    }
+
+    void push2(int x)
+    {
+        if (top2 == size - 1)
+        {
+            // top2 reaches end of the array
+            // so stack2 is full
+            return;
+        }
+        top2++;
+        arr[top2] = x;
+    }
+
+    int pop1()
+    {
+        if (top1 == -1)
+        {
+            // that means stack1 in empty so return -1
+            return -1;
+        }
+        int ele = arr[top1];
+        top1--;
+        return ele;
+    }
+
+    int pop2()
+    {
+        if (top2 == mid - 1)
+        {
+            // that means stack2 in empty so return -1
+            return -1;
+        }
+        int ele = arr[top2];
+        top2--;
+        return ele;
+    }
+};
+
+int main()
+{
+    twoStacks ts(5);
+    ts.push1(2);
+    ts.push1(3);
+    ts.push2(4);
+    cout << ts.pop1() << " ";
+    cout << ts.pop2() << " ";
+    cout << ts.pop2() << " ";
+    return 0;
+}
+
+Problem in the above implementation
+The problem with the approach is that we divide the array into two fixed halves, with one half reserved for stack1 and the other half for stack2. This can lead to inefficient space usage because if stack1 fills up, it cannot use the space available in the second half of the array for stack2, even if that space is not fully utilized.
+
+To fix this, we should allow both stacks to grow dynamically towards each other. Instead of reserving a fixed half for each stack, stack1 will start from the left side of the array, and stack2 will start from the right side. They will grow towards each other. This way, if one stack fills up, the other stack can still use the remaining space. Overflow will only occur when both stacks meet in the middle.
