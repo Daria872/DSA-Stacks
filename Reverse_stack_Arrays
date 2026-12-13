@@ -1,3 +1,5 @@
+App1: Assuming the input is an array such that the elements are in the bottom to top order. Reverse the order of elements.
+
 #include <iostream>
 #include <string>
 #include <stack>
@@ -31,3 +33,19 @@ int main(){
     }
 }
 
+App2: Assuming the input is a stack such that the elements are in the bottom to top order. Reverse the order of elements.
+
+class Solution {
+  public:
+    void reverseStack(stack<int> &st) {
+        // code here
+        stack<int>AuxSt;
+        //Push the elements into Auxillary stack
+        while(!st.empty()){
+            AuxSt.push(st.top());
+            st.pop();
+        }
+        //Result has to stored in the original given stack
+        swap(st,AuxSt);
+    }
+};
