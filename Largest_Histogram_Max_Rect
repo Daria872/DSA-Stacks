@@ -1,0 +1,96 @@
+***Histogram Maximum Rectangular Area***
+
+Given a histogram represented by an array arr[], where each element of the array denotes the height of the bars in the histogram. All bars have the same width of 1 unit.
+
+Find the largest rectangular area possible in the given histogram, where the rectangle can be formed using a number of contiguous bars.
+
+Examples:
+
+class Solution {
+  public:
+    int getMaxArea(vector<int> &arr) {
+        // code here
+        int n=arr.size();
+        stack<int>st;
+        int maxArea=0;
+        for(int i=0;i<n;i++){
+            //The stack keeps track of smaller elements
+            //The top element should be less
+            while(!st.empty() && arr[st.top()]>arr[i]){
+                int ele=arr[st.top()];
+                st.pop();
+                int nse=i;
+                int pse=st.empty()?-1:st.top();
+                maxArea=max(maxArea,ele*(nse-pse-1));
+            }
+            st.push(i);
+        }
+        while(!st.empty()){
+            int ele=arr[st.top()];
+            st.pop();
+            int nse=n;
+            int pse=st.empty()?-1:st.top();
+            maxArea=maxArea=max(maxArea,ele*(nse-pse-1));
+        }
+        return maxArea;
+    }
+};
+
+***Max Rectangle***
+
+Given a 2D binary matrix mat[][], where each cell contains either 0 or 1. Find the maximum area of a rectangle that can be formed using only 1's within the matrix.
+
+Examples:
+
+Input: mat[][] = [[0, 1, 1, 0], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 0, 0]]
+Output: 8
+
+class Solution {
+  public:
+    int lHist(vector<int> &arr) {
+            // code here
+            int n=arr.size();
+            stack<int>st;
+            int maxArea=0;
+            for(int i=0;i<n;i++){
+                //The stack keeps track of smaller elements
+                //The top element should be less
+                while(!st.empty() && arr[st.top()]>arr[i]){
+                    int ele=arr[st.top()];
+                    st.pop();
+                    int nse=i;
+                    int pse=st.empty()?-1:st.top();
+                    maxArea=max(maxArea,ele*(nse-pse-1));
+                }
+                st.push(i);
+            }
+            while(!st.empty()){
+                int ele=arr[st.top()];
+                st.pop();
+                int nse=n;
+                int pse=st.empty()?-1:st.top();
+                maxArea=maxArea=max(maxArea,ele*(nse-pse-1));
+            }
+            return maxArea;
+    }
+    int maxArea(vector<vector<int>> &mat) {
+        // code here
+        int n=mat.size();
+        int m=mat[0].size();
+        vector<vector<int>>psum(n,vector<int>(m,0));
+        for(int j=0;j<m;j++){
+            int s=0;
+            for(int i=0;i<n;i++){
+                s+=mat[i][j];
+                if(mat[i][j]==0) s=0;
+                psum[i][j]=s;
+            }
+        }
+        int maxi=0;
+        for(int i=0;i<n;i++){
+            maxi=max(maxi,lHist(psum[i]));
+        }
+        return maxi;
+        
+    }
+};
