@@ -1,3 +1,5 @@
+***Rverse a stack***
+
 App1: Assuming the input is an array such that the elements are in the bottom to top order. Reverse the order of elements.
 
 #include <iostream>
@@ -47,5 +49,37 @@ class Solution {
         }
         //Result has to stored in the original given stack
         swap(st,AuxSt);
+    }
+};
+
+***Insert at bottom of stack***
+
+Given a stack st containing n integers and an integer x, insert x at the bottom of the stack while maintaining the relative order of the existing elements.
+
+Note: While displaying the stack, the bottommost element is printed first.
+
+Examples:
+
+Input: st = [5, 4, 3, 2, 1], x = 7
+Output: [7, 5, 4, 3, 2, 1]
+Explanation: After inserting 7 at the bottom, the stack becomes [7, 5, 4, 3, 2, 1].
+
+-> Given order is bottom to top and the output must also be in the same format
+
+class Solution {
+  public:
+    stack<int> insertAtBottom(stack<int> &st, int x) {
+        // code here
+        stack<int>auxSt;
+        while(!st.empty()){
+            auxSt.push(st.top());
+            st.pop();
+        }
+        auxSt.push(x);
+        while(!auxSt.empty()){
+            st.push(auxSt.top());
+            auxSt.pop();
+        }
+        return st;
     }
 };
