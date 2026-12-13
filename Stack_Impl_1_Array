@@ -1,0 +1,63 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class StackImplementation{
+    private:
+        int top=-1;
+        vector<int>arr=vector<int>(10);
+    public:
+        void push(int x){
+            //Since 9 represents the last index, pushing further will cause overflow
+            if(top>=9) {
+                cout<<"Stack overflow"<<endl;
+                return;
+            }
+            //Push the element
+            top=top+1;
+            arr[top]=x;
+            cout<<"Element "<<x<<" has been inserted into the stack!"<<endl;
+        }
+        void pop(){
+            if(top==-1) {
+                cout<<"Stack underflow"<<endl;
+                return;
+            }
+            top=top-1;
+        }
+        void peek(){
+            if(top==-1){
+                cout<<"Top element doesn't exist"<<endl;
+                return;
+            }
+            cout<<"Top element is:"<<arr[top];
+        }
+        void size(){
+            if(top==-1){
+                cout<<"Stack is empty"<<endl;
+                return;
+            }
+            cout<<"The size of the stack is:"<<top+1<<endl;
+        }
+};
+int main() {
+    StackImplementation st;  // Object creation
+
+    st.push(10);
+    st.push(20);
+    st.push(30);
+
+    st.peek();
+    st.size();
+
+    st.pop();
+
+    st.peek();
+    st.size();
+
+    return 0;
+}
